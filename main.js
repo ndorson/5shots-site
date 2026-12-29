@@ -6,6 +6,9 @@
   const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: .12 });
   $$('.up').forEach((e) => io.observe(e));
 
+  window.RANGE = { calm, sound: false, get stopped() { return stopped; } };                /* shared with scene.js */
+  if (!calm) document.documentElement.classList.add('move');
+
   /* The film is one file. website/film.json (made with it) says which second shows whom and when a shot lands. */
   const film = $('#film'), hold = $('#hold'), tag = $('#tag'), a = $('.side.a'), b = $('.side.b'), F = window.FILM;
   let stopped = calm, seen = true;
@@ -27,7 +30,7 @@
   const load = () => { if (calm || shot.src) return; shot.preload = 'auto'; shot.src = `/assets/shot${matchMedia('(max-width: 720px)').matches ? '-m' : ''}.mp4`; };
   const over = (down) => {
     if (!hero.classList.contains('fire')) return;
-    if (down && seen) { $('#duels').scrollIntoView(); if (location.hash !== '#duels') history.pushState(null, '', '#duels'); }
+    if (down && seen) { if (window.RANGE.glide) window.RANGE.glide(); else $('#duels').scrollIntoView(); if (location.hash !== '#duels') history.pushState(null, '', '#duels'); }
     setTimeout(() => { shot.pause(); shot.classList.remove('on'); hero.classList.remove('fire'); go(); }, down ? 700 : 0);
   };
   film.addEventListener('playing', () => setTimeout(load, 1200), { once: true });
@@ -36,7 +39,7 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || stopped || shot.readyState < 3) return;
     e.preventDefault(); if (hero.classList.contains('fire')) return;
     if (hero.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'instant' });
-    hero.classList.add('fire'); film.pause(); shot.currentTime = 0; shot.volume = .7;
+    hero.classList.add('fire'); window.RANGE.sound = true; film.pause(); shot.currentTime = 0; shot.volume = .7;
     shot.play().then(() => shot.classList.add('on'), () => over(true));
   });
   shot.addEventListener('ended', () => over(true));
