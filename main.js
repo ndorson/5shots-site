@@ -38,7 +38,7 @@
   fire.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || stopped || shot.readyState < 3) return;
     e.preventDefault(); if (hero.classList.contains('fire')) return;
-    if (hero.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'instant' });
+    if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
     hero.classList.add('fire'); window.RANGE.sound = true; film.pause(); shot.currentTime = 0; shot.volume = .7;
     shot.play().then(() => shot.classList.add('on'), () => over(true));
   });

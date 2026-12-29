@@ -25,7 +25,7 @@
 <link rel="preload" href="/assets/head-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/film.webp" as="image" media="(min-width: 721px)">
 <link rel="preload" href="/assets/film-m.webp" as="image" media="(max-width: 720px)">
-<link rel="stylesheet" href="/styles.css?v=98177841">
+<link rel="stylesheet" href="/styles.css?v=8706d6f7">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
 
 <main id="top">
 
+<div class="pin" id="pin"><div class="stage">
 <section class="hero" id="hero">
   <div class="film" aria-hidden="true">
     <picture><source media="(max-width: 720px)" srcset="/assets/film-m.webp"><img src="/assets/film.webp" alt="" fetchpriority="high"></picture>
@@ -56,6 +57,7 @@
   </div>
   <p class="tag" id="tag" aria-hidden="true"><b data-who="you">Du</b><span data-who="you">Las Vegas, 23:14 Uhr</span><b data-who="rival">Dein Gegner</b><span data-who="rival">Bayern, 8:14 Uhr</span></p>
   <button class="hold" id="hold" aria-label="Film anhalten" data-pause="Film anhalten" data-play="Film abspielen"><i></i></button>
+  <i class="flash" aria-hidden="true"></i><video class="v-spark" muted playsinline preload="none"></video><video class="v-smoke" muted playsinline preload="none"></video>
 </section>
 
 <section class="versus" id="versus">
@@ -64,15 +66,8 @@
   <button class="side b" data-scene="rival"><output aria-hidden="true"></output><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="who"><b>Dein Gegner</b><small>Bayern, 8:14 Uhr</small></span></button>
 </section>
 
-<section class="scene" id="scene">
-  <div class="stage">
-    <div class="wall" aria-hidden="true"></div>
-    <h2 class="t1">Jedes Duell<br><em>beginnt mit einem Schuss.</em></h2>
-    <div class="block" aria-hidden="true"><img class="inn" src="/assets/slide-in.webp" alt="" loading="lazy" width="1800" height="675"><img class="mv" src="/assets/slide-de.webp" alt="" loading="lazy" width="1800" height="675"><i class="flash"></i></div>
-    <video class="v-spark" muted playsinline preload="none"></video><video class="v-smoke" muted playsinline preload="none"></video>
-    <div class="t2"><p class="h">Einer weg. <em>Noch vier.</em></p><span class="five" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-  </div>
-</section>
+<i class="veil" aria-hidden="true"></i>
+</div></div>
 
 <section class="duels" id="duels">
   <div class="mid up"><h2>Schießstand. <em>Spiel an.</em></h2><p>In Las Vegas ist es spät, in Bayern früh. Ihr habt beide fünf Schuss.</p></div>
@@ -181,7 +176,7 @@
   "you": [0.1, 2.5, 8.0, 13.2, 16.6], "rival": [6.1, 10.1, 10.8, 11.3, 17.2],
   "score": { "at": 19.1, "you": 48, "rival": 46 }
 }</script>
-<script src="/main.js?v=98177841" defer></script>
-<script src="/scene.js?v=98177841" defer></script>
+<script src="/main.js?v=8706d6f7" defer></script>
+<script src="/scene.js?v=8706d6f7" defer></script>
 </body>
 </html>
