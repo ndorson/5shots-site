@@ -5,12 +5,12 @@
   'use strict';
   const R = window.RANGE, $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], S = $('#pin');
   if (!R || R.calm || !S) return;
-  const cv = $('#fx'), g = cv.getContext('2d'), stage = $('.stage'), hero = $('#hero'), plate = $('#fire'), mv = $('#fire .mv'), veil = $('.veil'), flash = $('.flash'), vSm = $('.v-smoke'), vSp = $('.v-spark');
+  const cv = $('#fx'), g = cv.getContext('2d'), stage = $('.stage'), hero = $('#hero'), plate = $('#fire'), mv = $('#fire .mv'), veil = $('.veil'), pop = $('.pop'), flash = $('.flash'), vSm = $('.v-smoke'), vSp = $('.v-spark');
   const split = $('.split'), vs = $('.split .vs'), duels = $('#duels'), one = $('.one'), holes = $$('.group i'), tour = $('.tour'), phone = $('.tour .phone'), shields = $$('.shields img');
   const OUT = .42, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, rnd = (a, b) => a + Math.random() * (b - a);
   const TAU = 6.2832, TILT = .75, N = 40;
-  let W, H, NAV, SH, E, dpr, small, cell;   /* E: how far the page scrolls while the top stays put */
-  const size = () => { W = document.documentElement.clientWidth; H = innerHeight; small = W <= 720; NAV = small ? 62 : 72; { const st = stage.offsetHeight, v = (S.offsetHeight - st) / 1.5, top = Math.min(NAV, v - st); SH = v - NAV; S.style.setProperty('--top', Math.round(top) + 'px'); E = S.offsetTop + S.offsetHeight - st - top; } dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; };
+  let W, H, NAV, SH, E, TOP, dpr, small, cell;   /* E: how far the page scrolls while the top stays put */
+  const size = () => { W = document.documentElement.clientWidth; H = innerHeight; small = W <= 720; NAV = small ? 62 : 72; { const st = stage.offsetHeight, v = (S.offsetHeight - st) / 1.5, top = Math.min(NAV, v - st); SH = v - NAV; TOP = top; S.style.setProperty('--top', Math.round(top) + 'px'); E = S.offsetTop + S.offsetHeight - st - top; } dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; };
 
   /* pictures and clips come when the visitor gets near */
   let shell = null; const wisp = new Image(); let asked = false;
@@ -21,13 +21,7 @@
       v.addEventListener('canplaythrough', () => { if (v.classList.contains('on')) return; v.style.width = '640px'; v.style.opacity = '.01'; flash.animate([{ opacity: .01 }, { opacity: .01 }], 300); v.play().then(() => new Promise((r) => setTimeout(r, 200))).then(() => { v.style.opacity = ''; if (!v.classList.contains('on')) { v.pause(); v.currentTime = 0; } }).catch(() => { v.style.opacity = ''; }); }, { once: true }); }   /* a silent, unseen start, so the first shot does not wait for the decoder */
   };
 
-  /* steel sounds, only after the visitor has pressed DUEL once */
-  let ac, steel;
-  const sound = (at, len, vol = .5) => {
-    if (!R.sound || R.stopped) return;
-    if (!ac) { try { ac = new AudioContext(); } catch { return; } fetch('/assets/steel.m4a').then((r) => r.arrayBuffer()).then((b) => ac.decodeAudioData(b)).then((b) => { steel = b; }).catch(() => {}); return; }
-    if (!steel) return; const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = steel; v.gain.value = vol; s.connect(v).connect(ac.destination); s.start(0, at, len);
-  };
+  const sfx = (name, o) => { if (R.sfx) R.sfx.play(name, o); }, side = (x) => clamp((x / W) * 2 - 1, -1, 1) * .7;   /* sound.js: silent until the visitor turned it on */
 
   /* sparks, dust, smoke */
   let bits = [], puffs = [], streaks = [];
@@ -52,9 +46,9 @@
     if (R.stopped) return; const [x, y, w] = port(), hb = hero.getBoundingClientRect(); Z.kv = 26; play(vSm, x, y + w * .06, w * 2.2); play(vSp, x, y + w * .10, w * 2.6);
     flash.style.transform = `translate(${x - hb.left}px,${y - hb.top}px) scale(${small ? .7 : 1})`; flash.animate([{ opacity: 1 }, { opacity: .85, offset: .25 }, { opacity: 0 }], { duration: 190, easing: 'ease-out' });
     sparks(x, y, small ? 34 : 70, { v: small ? 620 : 1050, spread: 1.1, dir: -1.25, life: .7 }); for (let i = 0; i < 5; i++) puff(x + rnd(-14, 14), y, { r: w * .12, g: w * .24, a: .30, vy: -60 }); for (let i = 0; i < 3; i++) puff(x - w * .76, y + w * .06, { r: w * .08, g: w * .16, a: .3, vx: -70 });
-    sound(0, .25, .55);
+    if (!hero.classList.contains('fire')) { sfx('shot'); sfx('back', { wait: .05, vol: .5 }); } sfx('eject', { wait: .10, vol: .6 });   /* after a click on DUEL the bang is already over */
   };
-  const clack = () => { Z.kv = -9; const [x, y, w] = port(); sparks(x - w * .24, y + w * .02, small ? 8 : 16, { v: 300, spread: 1.2, life: .4 }); sound(.3, .3, .6); };
+  const clack = () => { Z.kv = -9; const [x, y, w] = port(); sparks(x - w * .24, y + w * .02, small ? 8 : 16, { v: 300, spread: 1.2, life: .4 }); sfx('home', { vol: .75, pan: side(x) }); };
 
   const frame = (now) => {
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const sy = scrollY, dy = sy - lastY; lastY = sy;
@@ -73,7 +67,7 @@
       const w = plate.offsetWidth, sh = Math.abs(Z.kick) > .02 ? Z.kick : 0;
       plate.classList.toggle('live', Z.open > 0 || !Z.shut); plate.classList.toggle('open', Z.open > .3); mv.style.transform = Z.open > 0 ? `translate3d(${(Z.open * 25.5).toFixed(3)}%,0,0)` : '';
       plate.style.transform = sh ? `translate3d(${(sh * w * .022).toFixed(2)}px,${(-sh * w * .010).toFixed(2)}px,0) rotate(${(sh * 1.5).toFixed(3)}deg)` : '';
-      Z.v += ((Z.c > OUT * .6 ? 1 - ss(.70, 1, Z.c) : 0) * .8 - Z.v) * (1 - Math.exp(-dt * 3.5)); veil.style.opacity = Z.v.toFixed(3);   /* the picture steps back behind the brass */
+      Z.v += ((Z.c > OUT * .6 ? 1 - ss(.70, 1, Z.c) : 0) * .8 - Z.v) * (1 - Math.exp(-dt * 3.5)); veil.style.opacity = Z.v.toFixed(3); if (!small) { const k = Math.max(ss(.40, .86, p), clamp(Math.min(sy, NAV - TOP) / 50)); pop.style.setProperty('--k', k.toFixed(3)); pop.style.zIndex = k > .97 ? 1 : 21; pop.style.filter = Z.v > .01 ? `brightness(${(1 - Z.v * .82).toFixed(3)})` : ''; }   /* the picture steps back behind the brass */
 
       /* ---------- the brass ---------- */
       const v = vs.getBoundingClientRect(), vx = v.left + v.width / 2, vy = v.top + v.height / 2 - v.height * .5, c = Z.fired && (Z.open > .75 || Z.c > .02 || Z.shut) ? OUT + (1 - OUT) * clamp((p - .10) / .90) : 0; Z.c += (c - Z.c) * (1 - Math.exp(-dt * (!Z.fired ? 9 : Z.c < OUT ? 5 : 7.5)));   /* one nudge of the wheel brings it all the way to the middle, the rest follows the hand */
@@ -86,17 +80,17 @@
         if (q < .05) { g.save(); g.beginPath(); g.rect(0, 0, W, py + bw * .03); g.clip(); }
         const sp = Math.abs(f - Z.turn) / dt; Z.turn = f; for (let i = Math.min(3, Math.floor(sp / 9)); i > 0; i--) drawShell(x, y, s, f - Math.sign(dy || 1) * i * sp * dt * .22, .16); drawShell(x, y, s, f, 1); if (q < .05) g.restore();
         wispT -= dt; if (wispT < 0 && !R.stopped && q < .97) { const [mx, my] = mouth(x, y, s, f); wispT = .10; puff(mx, my, { r: s * .10, g: s * .22, a: .30 * (1 - q * .6), d: 1.7 }); }
-        if (p > 1 && vy <= land) { landed = true; const first = !fly; fly = { x, y, vx: (small ? .5 : .75) * W * .5, vy: -640, f, w: 11, s, a: 1 }; if (first && v.top < H) { vs.classList.remove('tick'); void vs.offsetWidth; vs.classList.add('tick'); sparks(vx, v.top, small ? 26 : 46, { v: 760, spread: 1.4, life: .55, page: 1 }); sound(.6, 1.1, .5); } }
+        if (p > 1 && vy <= land) { landed = true; const first = !fly; fly = { x, y, vx: (small ? .5 : .75) * W * .5, vy: -640, f, w: 11, s, a: 1 }; if (first && v.top < H) { vs.classList.remove('tick'); void vs.offsetWidth; vs.classList.add('tick'); sparks(vx, v.top, small ? 26 : 46, { v: 760, spread: 1.4, life: .55, page: 1 }); sfx('brass', { vol: .8 }); } }
       }
       if (fly) { fly.vy += 2300 * dt; fly.x += fly.vx * dt; fly.y += fly.vy * dt - dy; fly.f += fly.w * dt; if (fly.y < H + fly.s) drawShell(fly.x, fly.y, fly.s, fly.f); }
     }
 
     /* ---------- further down ---------- */
     const sp = split.getBoundingClientRect();
-    if (!Z.slam && sp.top < H * .74) { Z.slam = true; split.classList.add('slam'); setTimeout(() => { split.classList.add('jolt'); const v = split.getBoundingClientRect(), m = v.left + v.width / 2; for (let i = 0; i < 5; i++) { const k = i / 4 - .5; small ? sparks(v.left + v.width * (i / 4), v.top + v.height / 2, 6, { v: 420, spread: 3.1, life: .45, page: 1 }) : sparks(m - k * v.width * .14, v.top + v.height * (k + .5), 9, { v: 560, spread: 3.1, life: .5, page: 1 }); } sound(.3, .3, .5); }, 235); }
-    if (Z.hits < 5) { const o = one.getBoundingClientRect(), k = (H * .72 - o.top) / (o.height * .75); while (Z.hits < 5 && k > .28 + Z.hits * .15) { const h = holes[Z.hits++]; if (Z.hits && o.bottom > 0) { h.classList.add('hit'); const b = h.getBoundingClientRect(); dust(b.left + b.width / 2, b.top + b.height / 2); } else h.classList.add('hit'); } busy = busy || k > -.5; }
+    if (!Z.slam && sp.top < H * .74) { Z.slam = true; split.classList.add('slam'); setTimeout(() => { split.classList.add('jolt'); const v = split.getBoundingClientRect(), m = v.left + v.width / 2; for (let i = 0; i < 5; i++) { const k = i / 4 - .5; small ? sparks(v.left + v.width * (i / 4), v.top + v.height / 2, 6, { v: 420, spread: 3.1, life: .45, page: 1 }) : sparks(m - k * v.width * .14, v.top + v.height * (k + .5), 9, { v: 560, spread: 3.1, life: .5, page: 1 }); } sfx('slam'); }, 235); }
+    if (Z.hits < 5) { const o = one.getBoundingClientRect(), k = (H * .72 - o.top) / (o.height * .75); while (Z.hits < 5 && k > .28 + Z.hits * .15) { const h = holes[Z.hits++]; if (Z.hits && o.bottom > 0) { h.classList.add('hit'); const b = h.getBoundingClientRect(); dust(b.left + b.width / 2, b.top + b.height / 2); const pan = side(b.left); sfx('shot', { vol: .3, rate: .94 + Z.hits * .02, pan }); sfx('paper', { vol: .8, wait: .03, pan }); } else h.classList.add('hit'); } busy = busy || k > -.5; }
     { const b = tour.getBoundingClientRect(); if (b.top < H * 1.3 && b.bottom > -200) { const k = clamp((b.top - H * .16) / (H * .72)); phone.style.setProperty('--k', k.toFixed(3)); if (k < .42) tour.classList.add('lit'); } }
-    if (!bumped && shields[0] && shields[0].getBoundingClientRect().top < H * .86) { bumped = 1; shields.forEach((e, i) => setTimeout(() => { e.classList.add('set'); setTimeout(() => { const b = e.parentElement.getBoundingClientRect(), x = b.left + e.offsetLeft + e.offsetWidth / 2, y = b.top + e.offsetTop + e.offsetHeight / 2; sparks(x, y, 9, { v: 330, spread: 3.1, life: .4, page: 1 }); }, 160); }, i * 110)); }
+    if (!bumped && shields[0] && shields[0].getBoundingClientRect().top < H * .86) { bumped = 1; shields.forEach((e, i) => setTimeout(() => { e.classList.add('set'); setTimeout(() => { const b = e.parentElement.getBoundingClientRect(), x = b.left + e.offsetLeft + e.offsetWidth / 2, y = b.top + e.offsetTop + e.offsetHeight / 2; sparks(x, y, 9, { v: 330, spread: 3.1, life: .4, page: 1 }); sfx('stamp', { vol: .55, rate: .92 + i * .025, pan: side(x) }); }, 160); }, i * 110)); }
 
     /* ---------- particles ---------- */
     if (puffs.length && wisp.naturalWidth) { g.globalCompositeOperation = 'screen'; for (const o of puffs) { o.l -= dt / o.d; if (o.l <= 0) continue; o.x += o.vx * dt; o.y += o.vy * dt - (p > 1 ? dy : 0); o.r += o.g * dt; o.t += o.w * dt; g.globalAlpha = o.a * Math.min(1, (1 - o.l) * 7) * o.l; g.save(); g.translate(o.x, o.y); g.rotate(o.t); g.drawImage(wisp, o.k * 256, 0, 256, 300, -o.r, -o.r * 1.17, o.r * 2, o.r * 2.34); g.restore(); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; puffs = puffs.filter((o) => o.l > 0); }
@@ -118,7 +112,7 @@
 
   /* after the DUEL button: the slide is still open, the brass comes out and the page rides down with it. Any touch, wheel or key takes over. */
   R.glide = () => {
-    measure(); load(); if (R.sound && !ac) sound(0, 0); const d = duels.getBoundingClientRect().top + scrollY - NAV, a = 8, z = Math.max(d, d + restVS - H * .62), t0 = performance.now(); let live = true;
+    measure(); load(); const d = duels.getBoundingClientRect().top + scrollY - NAV, a = 8, z = Math.max(d, d + restVS - H * .62), t0 = performance.now(); let live = true;
     const ev = ['wheel', 'touchstart', 'keydown', 'mousedown'], quit = () => { live = false; ev.forEach((e) => removeEventListener(e, quit)); }; ev.forEach((e) => addEventListener(e, quit, { passive: true }));
     const go = (t) => { if (!live) return; const k = clamp((t - t0) / 4600); scrollTo({ top: mix(a, z, k < .06 ? 0 : (() => { const q = (k - .06) / .94; return q * q * (3 - 2 * q) * .55 + q * .45; })()), behavior: 'instant' }); if (k < 1) requestAnimationFrame(go); else quit(); }; go(t0);
   };
