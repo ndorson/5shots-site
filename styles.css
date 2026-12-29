@@ -81,7 +81,9 @@ section { position: relative; }
 .pop .phone { position: absolute; right: max(calc(var(--pad) + 13vw), calc((100vw - 1440px) / 2 + 190px)); top: calc((var(--st) - 96px) / 2 + var(--dy, 11px)); margin-top: calc(var(--w) * -1.085); }
 .tilt { --h: calc(clamp(560px, 100svh - 168px, 900px) + 46px); --w: calc(var(--h) * .474); transform: perspective(1300px) translate3d(0, calc(var(--k, 1) * -6px), calc(var(--k, 1) * -190px)) rotateY(calc(-17deg + var(--ry, 0deg))) rotateX(calc(5deg + var(--rx, 0deg))) rotate(3.500deg); transform-style: preserve-3d;
   --edge: 1px .5px 0 #a3a8af, 2px 1px 0 #8f949c, 3px 1.500px 0 #7b8088, 4px 2px 0 #6e737b, 5px 2.500px 0 #60656d, 6px 3px 0 #565b62, 7px 3.500px 0 #4d5158, 8px 4px 0 #44484f, 9px 4.500px 0 #3b3f45, 10px 5px 0 #32363b, 11px 5.500px 0 #292c31, 12px 6px 0 #1e2024; --drop: 22px 30px 30px #000b, 40px 60px 80px #000a; }
-.lift { position: absolute; left: -4%; width: 114%; height: auto; top: 50.900%; transform: translateZ(46px); filter: drop-shadow(0 22px 16px #000d); }
+.lift { position: absolute; left: -4.500%; width: 109%; aspect-ratio: 1800/675; top: 51%; transform-style: preserve-3d; transform: translateX(3%); } .lift > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lift i { background: url(/assets/slide-body.webp) 0 0/100% 100%; transform: translateZ(var(--z)); } .lift i:first-child { filter: drop-shadow(0 20px 14px #000d); } .lift img { transform: translateZ(38px); } .lift .inn { transform: translateZ(35px); }
+.lift i:nth-child(1) { --z: 6px; } .lift i:nth-child(2) { --z: 10px; } .lift i:nth-child(3) { --z: 14px; } .lift i:nth-child(4) { --z: 18px; } .lift i:nth-child(5) { --z: 22px; } .lift i:nth-child(6) { --z: 26px; } .lift i:nth-child(7) { --z: 30px; } .lift i:nth-child(8) { --z: 34px; }
 .pop .glass::after { background: linear-gradient(115deg, #0000 calc(var(--g, 30%) - 26%), #ffffff24 var(--g, 30%), #ffffff0a calc(var(--g, 30%) + .3%), #0000 calc(var(--g, 30%) + 22%)); }
 
 /* ---------- the shot: the first bit of scrolling fires the DUEL button (scene.js). The top stays put while the brass hangs, then moves on. ---------- */
