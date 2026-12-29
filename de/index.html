@@ -26,6 +26,8 @@
 <link rel="preload" href="/assets/film.webp" as="image" media="(min-width: 721px)">
 <link rel="preload" href="/assets/film-m.webp" as="image" media="(max-width: 720px)">
 <link rel="stylesheet" href="/styles.css?v=8706d6f7">
+<script>/* a refresh always starts at the top, so the whole show runs again */
+if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => { history.scrollRestoration = 'auto'; }, 500); }); }</script>
 </head>
 <body>
 
