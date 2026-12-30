@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- The page behind a "Beat my five" link: https://<site>/c#<five>. The founder said yes on 30 Dec 2026 (docs/PLAN-14.md, 7). Goes online with the website: website/build.mjs copies it.
+     The five stand after the #. A browser never sends that part, and this page asks nobody else anything: pictures and letters come from our own site, no counting, no cookies, nothing stored.
+     The code is only checked for its letters and handed to the app; what is in it stays sealed here too. The name of the app stands once, in data-app. -->
+<html lang="en" data-app="5SHOTS" data-scheme="onpaper://c#" data-home="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#080c12">
+<title>Five shots are waiting</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Five shots are waiting">
+<meta property="og:description" content="Sealed until you have shot yours.">
+<meta property="og:image" content="https://5shots.app/assets/share-five.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<style>
+@font-face{font-family:Head;src:url(/assets/head-italic.woff2) format('woff2');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#080b10}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:linear-gradient(180deg,#080b1099,#080b10e6 70%,#080b10),url(/assets/steel.webp) 50% 0/cover no-repeat #080b10;color:#f4f1ea;font:18px/1.45 Inter,-apple-system,system-ui,sans-serif}
+main{width:100%;max-width:470px;display:grid;gap:22px}
+h1{margin:0;font:italic 800 clamp(44px,min(16vw,19vh),84px)/.88 Head,Inter,sans-serif;text-transform:uppercase;text-shadow:0 3px 14px #000a}
+h1 span{display:block}
+h1 span+span{color:#d5ef5a}
+p{margin:0;color:#d3d8de;text-wrap:pretty}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.five i{position:relative;aspect-ratio:270/369;display:block;font-style:normal;background:url(/assets/seal.webp) 0 0/100% 100%;filter:drop-shadow(0 7px 9px #000b)}
+.five b{position:absolute;left:0;right:0;top:14%;text-align:center;font:800 clamp(19px,6.6vw,31px)/1 Inter,sans-serif;color:#d6dbe0;text-shadow:0 2px 3px #000}
+@media (prefers-reduced-motion:no-preference){.five i{animation:drop .42s cubic-bezier(.3,.9,.4,1.15) both}.five i:nth-child(2){animation-delay:.08s}.five i:nth-child(3){animation-delay:.16s}.five i:nth-child(4){animation-delay:.24s}.five i:nth-child(5){animation-delay:.32s}@keyframes drop{from{transform:translateY(-26px) rotate(-3deg);opacity:0}}}
+nav{display:grid;gap:12px}
+a{display:grid;place-items:center;min-height:60px;padding:10px 16px;text-align:center;text-decoration:none;font:italic 800 25px/1 Head,Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f4f1ea;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);background:linear-gradient(180deg,#46515a,#262e35 8%,#171d22)}
+a.go{min-height:70px;font-size:31px;color:#10140a;background:linear-gradient(180deg,#f0ffa0,#d5ef5a 9%,#b3cf3f)}
+a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+small{color:#a5adb6;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1><span id="h1"></span><span id="h2"></span></h1>
+<div class="five" id="five" aria-hidden="true"><i><b>1</b></i><i><b>2</b></i><i><b>3</b></i><i><b>4</b></i><i><b>5</b></i></div>
+<p id="p"></p>
+<nav><a class="go" id="go"></a><a id="get"></a></nav>
+<small id="s"></small>
+</main>
+<script>
+(function () {
+  var R = document.documentElement, de = /^de/i.test(navigator.language || ''), app = R.dataset.app, $ = function (i) { return document.getElementById(i); };
+  function draw() {
+    /* only the letters a link of ours can have, and only as long as one can be. Anything else is never passed on */
+    var m = /^#([A-Za-z0-9_-]{50,220})$/.exec(location.hash), ok = !!m, W = de ? {
+      h: ['Fünf Schuss', 'liegen vor.'], p: 'Da hat jemand vorgelegt. Die fünf bleiben zu, bis du deine geschossen hast.', go: 'In ' + app + ' öffnen', get: 'Was ist ' + app + '?', s: 'Neu hier? Du brauchst zuerst die App. Danach tipp den Link in deiner Nachricht noch einmal an. Die fünf stecken im Link selbst, diese Seite speichert nichts. Ab 18.',
+      a: ['Die Antwort', 'ist da.'], ap: 'Deine fünf gegen die anderen. Dreh sie in der App um.', b: ['Der Link', 'hat Lücken.'], bp: 'Lass ihn dir einfach noch einmal schicken.' } : {
+      h: ['Five shots', 'are waiting.'], p: 'Your friend went first. Those five stay sealed until you have shot yours.', go: 'Open in ' + app, get: 'What is ' + app + '?', s: 'New here? You need the app first. Then tap the link in your message again. The five are inside the link itself, this page stores nothing. 18+.',
+      a: ['Your answer', 'is here.'], ap: 'Your five against theirs. Turn them over in the app.', b: ['This link', 'is not complete.'], bp: 'Ask your friend to send it again.' }, back = ok && 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.indexOf(m[1][0]) & 2 /* the only thing read here: is it an answer */, h = !ok ? W.b : back ? W.a : W.h;
+    R.lang = de ? 'de' : 'en'; document.title = h.join(' '); $('h1').textContent = h[0]; $('h2').textContent = h[1]; $('p').textContent = !ok ? W.bp : back ? W.ap : W.p; $('five').hidden = $('s').hidden = $('go').hidden = !ok;
+    $('go').textContent = W.go; $('get').textContent = W.get; $('get').href = R.dataset.home; $('s').textContent = W.s; if (ok) $('go').href = R.dataset.scheme + m[1]; else $('go').removeAttribute('href');
+  }
+  addEventListener('hashchange', draw); draw();
+})();
+</script>
+</body>
+</html>
