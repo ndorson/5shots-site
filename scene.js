@@ -88,7 +88,14 @@
     /* ---------- further down ---------- */
     const sp = split.getBoundingClientRect();
     if (!Z.slam && sp.top < H * .74) { Z.slam = true; split.classList.add('slam'); setTimeout(() => { split.classList.add('jolt'); const v = split.getBoundingClientRect(), m = v.left + v.width / 2; for (let i = 0; i < 5; i++) { const k = i / 4 - .5; small ? sparks(v.left + v.width * (i / 4), v.top + v.height / 2, 6, { v: 420, spread: 3.1, life: .45, page: 1 }) : sparks(m - k * v.width * .14, v.top + v.height * (k + .5), 9, { v: 560, spread: 3.1, life: .5, page: 1 }); } sfx('slam'); }, 235); }
-    if (Z.hits < 5) { const o = one.getBoundingClientRect(), k = (H * .72 - o.top) / (o.height * .75); while (Z.hits < 5 && k > .28 + Z.hits * .15) { const h = holes[Z.hits++]; if (Z.hits && o.bottom > 0) { h.classList.add('hit'); const b = h.getBoundingClientRect(); dust(b.left + b.width / 2, b.top + b.height / 2); const pan = side(b.left); sfx('shot', { vol: .3, rate: .94 + Z.hits * .02, pan }); sfx('paper', { vol: .8, wait: .03, pan }); } else h.classList.add('hit'); } busy = busy || k > -.5; }
+    /* the two of them really shoot, once they are in the middle of the screen: you first, then the rival. Again after every return, or with a tap on one of them. */
+    { const mid = (sp.top + sp.height / 2) / H, out = sp.bottom < 0 || sp.top > H, act = sp.top < H * 2.6 && sp.bottom > -H; if (act) duo.forEach((d) => { if (!d.v.src) { d.v.preload = 'auto'; d.v.src = d.v.dataset.src; } });
+      if (out && (duel || duo.some((d) => d.on))) { duel = 0; duo.forEach(rest); }
+      if (!duel && Z.slam && !R.stopped && mid < .66 && mid > .12 && (wait_ += dt) > .3 && duo.every((d) => d.v.readyState >= 3)) { duel = 1; pull(duo[0]); } else if (mid >= .66 || mid <= .12) wait_ = 0;
+      for (const d of duo) if (d.on && !d.shot && d.v.currentTime >= .32) { d.shot = true; if (!out) { sfx('shot', { vol: d.pan < 0 ? 1 : .9, rate: d.pan < 0 ? 1 : .93, pan: small ? 0 : d.pan }); sfx('eject', { vol: .4, wait: .08, pan: small ? 0 : d.pan }); } if (d.pan < 0 && duel === 1) { duel = 2; next = now + 620; } }
+      if (duel === 2 && now > next) { duel = 3; if (!out && !R.stopped) pull(duo[1]); }
+      busy = busy || duel === 2 || duo.some((d) => d.on) || (!duel && mid < .66 && mid > .12 && !R.stopped); }
+    if (Z.hits < 5) { const o = one.getBoundingClientRect(), k = (H * .72 - o.top) / (o.height * .75); while (Z.hits < 5 && k > .28 + Z.hits * .15) { const h = holes[Z.hits++]; if (Z.hits && o.bottom > 0) { h.classList.add('hit'); const b = h.getBoundingClientRect(); dust(b.left + b.width / 2, b.top + b.height / 2); const pan = side(b.left); sfx('paper', { vol: .8, pan }); } else h.classList.add('hit'); } busy = busy || k > -.5; }
     { const b = tour.getBoundingClientRect(); if (b.top < H * 1.3 && b.bottom > -200) { const k = clamp((b.top - H * .16) / (H * .72)); phone.style.setProperty('--k', k.toFixed(3)); if (k < .42) tour.classList.add('lit'); } }
     if (!bumped && shields[0] && shields[0].getBoundingClientRect().top < H * .86) { bumped = 1; shields.forEach((e, i) => setTimeout(() => { e.classList.add('set'); setTimeout(() => { const b = e.parentElement.getBoundingClientRect(), x = b.left + e.offsetLeft + e.offsetWidth / 2, y = b.top + e.offsetTop + e.offsetHeight / 2; sparks(x, y, 9, { v: 330, spread: 3.1, life: .4, page: 1 }); sfx('stamp', { vol: .55, rate: .92 + i * .025, pan: side(x) }); }, 160); }, i * 110)); }
 
@@ -103,6 +110,10 @@
 
     if (busy || bits.length || puffs.length || streaks.length || fly && fly.y < H + 200 || now - moved < 400) requestAnimationFrame(frame); else on = false;
   };
+  const duo = ['.l', '.r'].map((q, i) => ({ v: $('.split ' + q + ' video'), pan: i ? .5 : -.5, on: false, shot: false })); let duel = 0, wait_ = 0, next = 0;
+  const rest = (d) => { d.v.pause(); d.on = d.shot = false; d.v.classList.remove('on'); if (d.v.readyState) d.v.currentTime = 0; };
+  const pull = (d) => { if (d.v.readyState < 2) return; d.shot = false; d.on = true; if (d.v.currentTime) d.v.currentTime = 0; d.v.play().then(() => { d.v.classList.add('on'); run(); }, () => { d.on = false; }); };
+  duo.forEach((d) => { d.v.addEventListener('ended', () => { d.on = false; }); d.v.closest('figure').addEventListener('click', () => { if (duel === 1 || duel === 2 || d.on && d.v.currentTime < .9 || R.stopped) return; duel = 3; pull(d); }); });
   let moved = 0, land = 0, restVS = 0;
   const run = () => { moved = performance.now(); if (!on) { on = true; last = moved; lastY = scrollY; requestAnimationFrame(frame); } };
   const measure = () => { size(); restVS = NAV + vs.getBoundingClientRect().top - duels.getBoundingClientRect().top; run(); };
@@ -112,7 +123,7 @@
 
   /* after the DUEL button: the slide is still open, the brass comes out and the page rides down with it. Any touch, wheel or key takes over. */
   R.glide = () => {
-    measure(); load(); const d = duels.getBoundingClientRect().top + scrollY - NAV, a = 8, z = Math.max(d, d + restVS - H * .62), t0 = performance.now(); let live = true;
+    measure(); load(); const q = split.getBoundingClientRect(), d = duels.getBoundingClientRect().top + scrollY - NAV, a = 8, z = Math.max(d, q.top + q.height / 2 + scrollY - H * .60), t0 = performance.now(); let live = true;
     const ev = ['wheel', 'touchstart', 'keydown', 'mousedown'], quit = () => { live = false; ev.forEach((e) => removeEventListener(e, quit)); }; ev.forEach((e) => addEventListener(e, quit, { passive: true }));
     const go = (t) => { if (!live) return; const k = clamp((t - t0) / 4600); scrollTo({ top: mix(a, z, k < .06 ? 0 : (() => { const q = (k - .06) / .94; return q * q * (3 - 2 * q) * .55 + q * .45; })()), behavior: 'instant' }); if (k < 1) requestAnimationFrame(go); else quit(); }; go(t0);
   };
