@@ -25,7 +25,7 @@
 <link rel="preload" href="/assets/head-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/film.webp" as="image" media="(min-width: 721px)">
 <link rel="preload" href="/assets/film-m.webp" as="image" media="(max-width: 720px)">
-<link rel="stylesheet" href="/styles.css?v=925e33e0">
+<link rel="stylesheet" href="/styles.css?v=f263416a">
 <script>/* a refresh always starts at the top, so the whole show runs again */
 if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => { history.scrollRestoration = 'auto'; }, 500); }); }</script>
 </head>
@@ -36,7 +36,7 @@ if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') { h
   <nav class="links" aria-label="5SHOTS">
     <a href="#app">Die App</a><a href="#how">So geht’s</a><a href="#duels">Duelle</a><a href="#community">Community</a>
   </nav>
-  <button class="snd" id="snd" aria-label="Ton" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ton</span></button>
+  <button class="snd" id="snd" aria-label="Ton" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ton</span><span class="tap">Tippen für Ton</span></button>
   <a class="lang" href="/" hreflang="en" lang="en" aria-label="English"><span>English</span></a>
   <a class="get" href="#get"><span>App holen</span></a>
 </header>
@@ -53,7 +53,7 @@ if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') { h
   </div>
   <div class="hero-in">
     <div class="hero-copy">
-      <h1>Triff besser.<br><em>Egal gegen wen.</em></h1>
+      <h1><span>Triff besser.</span><br><em>Egal gegen wen.</em></h1>
       <p class="lede">Fünf Schuss an deinem Schießstand. Fünf an seinem, egal wo auf der Welt. Die bessere Scheibe gewinnt, live.</p>
       <div class="cta"><a class="plate" id="fire" href="#duels"><img class="inn" src="/assets/slide-in.webp" alt="" width="1800" height="675"><img class="mv" src="/assets/slide-de.webp" alt="DUELL" width="1800" height="675"></a><a class="more" href="#app">Die App ansehen</a></div>
     </div>
@@ -181,8 +181,8 @@ if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') { h
   "you": [0.1, 2.5, 8.0, 13.2, 16.6], "rival": [6.1, 10.1, 10.8, 11.3, 17.2],
   "score": { "at": 19.1, "you": 48, "rival": 46 }
 }</script>
-<script src="/main.js?v=925e33e0" defer></script>
-<script src="/sound.js?v=925e33e0" defer></script>
-<script src="/scene.js?v=925e33e0" defer></script>
+<script src="/main.js?v=f263416a" defer></script>
+<script src="/sound.js?v=f263416a" defer></script>
+<script src="/scene.js?v=f263416a" defer></script>
 </body>
 </html>

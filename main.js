@@ -28,6 +28,15 @@
   /* DUEL: the slide is racked (click, click), one shot (flash, bullet, hole in the paper), then down to the duels. Without motion it is a plain link. */
   const hero = $('#hero'), shot = $('#shot'), fire = $('#fire');
   const load = () => { if (calm || shot.src) return; shot.preload = 'auto'; shot.src = `/assets/shot${matchMedia('(max-width: 720px)').matches ? '-m' : ''}.mp4`; };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* click, click: a round goes into the chamber. When the page opens and whenever the sound comes on. */
+  let busy = false;
+  window.RANGE.rack = () => {
+    if (calm || stopped || busy || hero.classList.contains('fire')) return; if (window.RANGE.sfx) window.RANGE.sfx.play('rack', { vol: .8 });
+    if (scrollY > 5 || fire.classList.contains('live')) return; hero.classList.remove('rack'); void hero.offsetWidth; hero.classList.add('rack');
+  };
+  fire.addEventListener('animationend', (e) => { if (e.animationName === 'rack') hero.classList.remove('rack'); });
+  if (!calm) Promise.all([wait(1050), ...[...fire.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))]).then(() => requestAnimationFrame(() => { if (scrollY <= 5) window.RANGE.rack(); }));
   const over = (down) => {
     if (!hero.classList.contains('fire')) return;
     if (down && seen) { if (window.RANGE.glide) window.RANGE.glide(); else $('#duels').scrollIntoView(); if (location.hash !== '#duels') history.pushState(null, '', '#duels'); }
@@ -38,11 +47,11 @@
   fire.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && window.RANGE.sfx && !hero.matches('.fire, .rack')) window.RANGE.sfx.play('back', { vol: .16, rate: 1.25 }); });
   fire.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || stopped || shot.readyState < 3) return;
-    e.preventDefault(); if (hero.matches('.fire, .rack')) return;
+    e.preventDefault(); if (busy || hero.classList.contains('fire')) return; busy = true;
     if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
-    const S = window.RANGE.sfx, wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    Promise.race([S ? S.set(true) : 0, wait(400)]).catch(() => {}).then(() => { hero.classList.add('rack'); if (S) S.play('rack'); return wait(430); }).then(() => {
-      hero.classList.remove('rack'); if (stopped) return; hero.classList.add('fire'); film.pause(); shot.currentTime = 0; shot.muted = true;
+    const S = window.RANGE.sfx; hero.classList.remove('rack');
+    Promise.race([S ? S.wake() : 0, wait(400)]).catch(() => {}).then(() => { hero.classList.add('rack'); if (S) S.play('rack'); return wait(430); }).then(() => {
+      hero.classList.remove('rack'); busy = false; if (stopped) return; hero.classList.add('fire'); film.pause(); shot.currentTime = 0; shot.muted = true;
       return shot.play().then(() => { shot.classList.add('on'); if (S) { S.play('shot', { wait: .06 }); S.play('whiz', { wait: .5, vol: .7 }); S.play('paper', { wait: 1.38 }); } }, () => over(true));   /* the times are those of film/shot.py */
     });
   });

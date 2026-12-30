@@ -21,7 +21,7 @@
       v.addEventListener('canplaythrough', () => { if (v.classList.contains('on')) return; v.style.width = '640px'; v.style.opacity = '.01'; flash.animate([{ opacity: .01 }, { opacity: .01 }], 300); v.play().then(() => new Promise((r) => setTimeout(r, 200))).then(() => { v.style.opacity = ''; if (!v.classList.contains('on')) { v.pause(); v.currentTime = 0; } }).catch(() => { v.style.opacity = ''; }); }, { once: true }); }   /* a silent, unseen start, so the first shot does not wait for the decoder */
   };
 
-  const sfx = (name, o) => { if (R.sfx) R.sfx.play(name, o); }, side = (x) => clamp((x / W) * 2 - 1, -1, 1) * .7;   /* sound.js: silent until the visitor turned it on */
+  const sfx = (name, o) => { if (R.sfx) R.sfx.play(name, o); }, side = (x) => clamp((x / W) * 2 - 1, -1, 1) * .7;   /* sound.js: silent when the visitor turned it off, and before the first click */
 
   /* sparks, dust, smoke */
   let bits = [], puffs = [], streaks = [];
@@ -58,7 +58,7 @@
     /* ---------- the slide: opens for the brass, on the way out and on the way back in ---------- */
     if (near) {
       busy = p > 0 || Z.c > .004 || Z.open > 0 || Z.v > .004 || Math.abs(Z.kick) > .01 || Math.abs(Z.kv) > .1;
-      if (!Z.fired && sy > 5 && (p > .9 || shell && port()[1] < H - 40)) { Z.fired = true; if (p < .8) { Z.shut = false; shoot(); } }
+      if (!Z.fired && sy > 5 && (p > .9 || shell && port()[1] < H - 40)) { Z.fired = true; if (p < .8) { Z.shut = false; hero.classList.remove('rack'); shoot(); } }
       if (Z.fired && sy <= 3) { Z.fired = false; landed = false; fly = null; }
       const held = hero.classList.contains('fire'), want = held || (Z.fired ? !Z.shut && Z.c < OUT * .9 : Z.c > .012 && Z.c < OUT * .75) ? 1 : 0;
       if (want) { Z.ov = 0; Z.open = Math.min(1, Z.open + dt / .055); } else { Z.ov += 70 * dt; Z.open = Math.max(0, Z.open - Z.ov * dt); }
