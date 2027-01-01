@@ -8,8 +8,8 @@
 <meta name="description" content="Gun shop and indoor shooting range in Las Vegas. Long guns, handguns, ammo, parts, classes and custom work.">
 <meta name="theme-color" content="#0c0b0b">
 <link rel="icon" href="icon.png" type="image/png">
-  <script type="module" crossorigin src="./assets/index-Cylln8wZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BaiVAqsX.css">
+  <script type="module" crossorigin src="./assets/index-DEfDTVA7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-8t80Ba29.css">
 </head>
 <body class="wait">
 <canvas id="view" aria-hidden="true"></canvas>
@@ -17,7 +17,7 @@
 
 <header>
   <a class="logo" href="#" data-stop="0"><img src="logo.svg" alt="DFA" width="954" height="1646"><b>Discount Firearms &amp; Ammo<small>Las Vegas, Nevada</small></b></a>
-  <nav id="nav" aria-label="Main"><a href="#all" data-stop="0" data-shop>Shop</a><a href="#range" data-stop="1" data-tab="range">Range</a><a href="#machine-guns" data-stop="1" data-tab="guns">Machine guns</a><a href="#classes" data-stop="2">Classes</a><a href="#custom-work" data-stop="3">Custom work</a><a class="m" href="#visit" data-stop="4">Visit us</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#shop" data-stop="0" data-shop>Shop</a><a href="#range" data-stop="1" data-tab="range">Range</a><a href="#machine-guns" data-stop="1" data-tab="guns">Machine guns</a><a href="#classes" data-stop="2">Classes</a><a href="#custom-work" data-stop="3">Custom work</a><a class="m" href="#visit" data-stop="4">Visit us</a></nav>
   <div class="right"><a class="tel" href="tel:+17025671158">(702) 567-1158</a><button id="snd" aria-label="Sound" aria-pressed="true"><i></i><i></i><i></i><i></i></button><a class="btn" href="#visit" data-stop="4">Plan your visit</a><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </header>
 
@@ -84,15 +84,16 @@
 
 <section id="area" inert aria-label="Products">
   <div class="scroll"><div class="stage"><div class="shade"></div><div id="items"></div></div></div>
-  <div id="all" hidden><input id="find" type="search" placeholder="Search by brand, name or caliber" aria-label="Search products" autocomplete="off"><div id="list"></div></div>
+  <div id="shop" hidden></div>
   <div class="head"><small>Shop</small><h2></h2></div>
   <div id="tabs" role="group" aria-label="Departments"></div>
-  <div class="bar"><button id="back">←&nbsp; Back to the store</button><div id="pager"><span></span><button data-d="-1" aria-label="Previous shelf">←</button><button data-d="1" aria-label="Next shelf">→</button></div></div>
+  <div class="bar"><button id="back">←&nbsp; <span>Back to the store</span></button><div id="pager"><span></span><button data-d="-1" aria-label="Previous shelf">←</button><button data-d="1" aria-label="Next shelf">→</button></div></div>
 </section>
 
 <article id="card" inert aria-live="polite">
   <figure><img alt=""></figure>
   <div class="info"><small></small><h3></h3><p class="cal"></p><p class="price"></p><dl></dl><div class="cta"><a class="btn big" href="tel:+17025671158">Call to check stock</a><a class="btn big ghost old" target="_blank" rel="noopener">See it in their shop</a></div></div>
+  <div class="steps"><button data-step="-1" aria-label="Previous product">←</button><span></span><button data-step="1" aria-label="Next product">→</button></div>
   <button class="x" aria-label="Close">×</button>
 </article>
 
