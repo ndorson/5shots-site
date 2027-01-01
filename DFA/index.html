@@ -3,67 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Discount Firearms, Las Vegas</title>
+<title>Discount Firearms &amp; Ammo, Las Vegas</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Gun shop, indoor range, machine guns, training and custom work in Las Vegas.">
-<meta name="theme-color" content="#93202a">
+<meta name="description" content="Gun shop and indoor shooting range in Las Vegas. Long guns, handguns, ammo, parts, classes and custom work.">
+<meta name="theme-color" content="#0c0b0b">
 <link rel="icon" href="icon.png" type="image/png">
-<link rel="preload" as="fetch" href="plates/store-shell.webp" crossorigin>
-  <script type="module" crossorigin src="./assets/index-Fz8AhPQe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DWmyYqqa.css">
+  <script type="module" crossorigin src="./assets/index-BwQgodOE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DnXOyMYm.css">
 </head>
-<body class="at-store">
+<body class="wait">
 <canvas id="view" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
+<div id="boot" aria-hidden="true"><img src="logo.svg" alt=""></div>
 
 <header>
-  <a class="logo" href="#/" data-go="top" aria-label="Discount Firearms USA, start"><img src="logo.svg" alt="DFA" width="954" height="1646"><span>Discount Firearms<b>Las Vegas</b></span></a>
-  <nav aria-label="Main"><button data-go="top">Showroom</button><button data-soon="The range">Range</button><button data-soon="Training">Training</button><button data-soon="Services">Services</button></nav>
-  <button class="line" data-go="visit"><span>Plan your </span><b>visit</b> <em>↗</em></button>
-  <button id="snd" aria-label="Sound" aria-pressed="true"><i></i><i></i><i></i><i></i></button>
-  <button class="burger" data-menu aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <a class="logo" href="#" data-stop="0"><img src="logo.svg" alt="DFA" width="954" height="1646"><b>Discount Firearms &amp; Ammo<small>Las Vegas, Nevada</small></b></a>
+  <nav id="nav" aria-label="Main"><a href="#" data-stop="0">Shop</a><a href="#classes" data-stop="1">Classes</a><a href="#custom-work" data-stop="2">Custom work</a><a href="#range" data-stop="3">Range</a><a href="#machine-guns" data-stop="4">Machine guns</a><a class="m" href="#visit" data-stop="5">Visit us</a></nav>
+  <div class="right"><a class="tel" href="tel:+17025671158">(702) 567-1158</a><button id="snd" aria-label="Sound" aria-pressed="true"><i></i><i></i><i></i><i></i></button><a class="btn" href="#visit" data-stop="5">Plan your visit</a><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </header>
 
-<div id="menu" inert><p>Showroom</p><div id="areas"></div></div>
-
-<main>
-  <section id="welcome">
-    <p class="eye">Las Vegas, Nevada</p>
-    <h1><span>Welcome</span><br><span>inside</span></h1>
-    <div class="row"><button class="hot" data-go="long-guns">Explore showroom <em>↓</em></button><button class="under" data-soon="The range">Go to range <em>↗</em></button></div>
+<main id="walk">
+  <section class="stop" id="s-store" data-i="0">
+    <div class="shade"></div>
+    <div class="hero">
+      <h1>Welcome<br>inside.</h1>
+      <p class="t">Gun shop and shooting range in Las Vegas. Look around the store and pick what you want.</p>
+      <div class="cta"><button class="btn big" id="look">Look around</button><a class="slide" id="fire" href="#range" aria-label="Go to range"><img class="inn" src="img/slide-in.webp" alt="" width="1200" height="473"><img class="mv" src="img/slide.webp" alt="" width="1200" height="473"></a></div>
+    </div>
+    <div id="spots"></div>
   </section>
-  <div id="spots"></div>
-  <div id="tags"></div>
 
-  <section id="area">
-    <p class="eye"><span>Showroom / <span data-t>Long guns</span></span></p>
-    <h2><span data-t>Long guns</span></h2>
+  <section class="stop" id="s-classes" data-i="1">
+    <div class="board">
+      <div class="left">
+        <h2>Courses and classes</h2>
+        <ul class="courses">
+          <li><b>Concealed firearms permit</b><i>$100</i><span>9 AM to about 6 PM. Bring a handgun and 30 rounds.</span></li>
+          <li><b>Permit renewal</b><i>$75</i><span>9 AM to about 1 PM. Bring a handgun and 30 rounds.</span></li>
+          <li><b>Beginners class</b><i>Ask us</i><span>New to shooting? Call and we will tell you what is next.</span></li>
+        </ul>
+      </div>
+      <div class="cal"><h3 id="month"></h3><div id="days"></div><p>No class dates are published yet.<br><a href="tel:+17025671158">Call (702) 567-1158 for the next one</a></p></div>
+    </div>
   </section>
-  <button id="back" data-close><em>←</em> Back</button>
-  <div id="pager" hidden><button data-d="-1" aria-label="Previous shelf">←</button><span id="page">1 / 1</span><button data-d="1" aria-label="Next shelf">→</button></div>
 
-  <article id="card" aria-live="polite">
-    <small></small><h2></h2><p class="cal"></p><p class="price"></p><dl></dl>
-    <figure><img alt="" loading="lazy"><figcaption>Product photo</figcaption></figure>
-    <div class="row"><a class="hot" data-tel data-keep="1">Call to check</a><a class="under old" target="_blank" rel="noopener">In their shop today <em>↗</em></a></div>
-    <p class="when"></p>
-  </article>
+  <section class="stop" id="s-customs" data-i="2">
+    <div class="shade"></div>
+    <div class="text">
+      <h2>Custom work</h2>
+      <p class="t">Ceramic coating and laser engraving by DFA Customs.</p>
+      <table><tr><td>Cerakote, large part</td><td>$100</td></tr><tr><td>Cerakote, small part</td><td>$20</td></tr><tr><td>Camo pattern, per part</td><td>+ $50</td></tr><tr><td>Laser engraving for NFA items</td><td>$35</td></tr><tr><td>Shotgun ports</td><td>$100</td></tr></table>
+      <p class="note">Estimates from the shop's price list.</p>
+      <a class="btn big" href="tel:+17025671158">Call for a quote</a>
+    </div>
+    <div class="finish"><p>Try a finish</p><div id="sw" role="group" aria-label="Finish"></div></div>
+  </section>
 
-  <section id="visit">
-    <p class="eye">Las Vegas, NV</p>
-    <h2>Visit us</h2>
-    <address id="addr"></address>
-    <table><tr><th>Store</th><td id="h-store"></td></tr><tr><th>Range</th><td id="h-range"></td></tr></table>
-    <div class="row"><a class="hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=3084+S+Highland+Dr+Las+Vegas+NV+89109" target="_blank" rel="noopener">Directions <em>↗</em></a><a class="tel" data-tel></a></div>
+  <section class="stop" id="s-range" data-i="3">
+    <div class="shade"></div>
+    <div class="text">
+      <h2>The range</h2>
+      <p class="t">Indoor lanes, right next to the store.</p>
+      <table><tr><td>Range hours</td><td>Call to confirm</td></tr><tr><td>Lanes and fees</td><td>Call for prices</td></tr></table>
+      <div class="cta"><a class="btn big" href="tel:+17025671158">Call the range</a><a class="btn big ghost" href="#machine-guns" data-stop="4">Machine guns</a></div>
+    </div>
+  </section>
+
+  <section class="stop" id="s-guns" data-i="4">
+    <div class="shade"></div>
+    <div class="text">
+      <h2>Machine guns</h2>
+      <p class="t">Shoot full auto at The Vegas Machine Gun Experience, in the same building.</p>
+      <table><tr><td>Packages</td><td>Call for prices</td></tr><tr><td>Booking</td><td>By phone</td></tr></table>
+      <a class="btn big" href="tel:+17025671158">Call to book</a>
+    </div>
+  </section>
+
+  <section class="stop" id="s-visit" data-i="5">
+    <div class="shade"></div>
+    <div class="text">
+      <h2>Visit us</h2>
+      <p class="t">3084 S Highland Dr<br>Las Vegas, NV 89109</p>
+      <table><tr><td>Store</td><td>Daily 9 AM to 7 PM</td></tr><tr><td>Range</td><td>Call to confirm</td></tr></table>
+      <div class="cta"><a class="btn big" href="https://www.google.com/maps/dir/?api=1&amp;destination=3084+S+Highland+Dr+Las+Vegas+NV+89109" target="_blank" rel="noopener">Directions</a><a class="btn big ghost" href="tel:+17025671158">Call us</a></div>
+    </div>
   </section>
 </main>
 
-<footer>
-  <span class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.4A7 7 0 0 0 5 9.600C5 14.800 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Las Vegas, NV <b id="now"></b></span>
-  <span class="bar" aria-hidden="true"><i></i></span>
-  <span class="steps"><button data-go="top" aria-label="Into the store">↑</button><button data-go="visit" aria-label="Walk outside">↓</button></span>
-</footer>
-<p id="toast" role="status"></p>
-<div id="way" aria-hidden="true"></div>
+<nav id="depts" aria-label="Departments"></nav>
+<footer id="foot"><span><b>Open daily</b> 9 AM to 7 PM</span><span><b>3084 S Highland Dr</b> Las Vegas, NV 89109</span><button id="next">Scroll to walk through the store</button></footer>
+
+<section id="area" inert aria-label="Products">
+  <div class="scroll"><div class="stage"><div class="shade"></div><div id="items"></div></div></div>
+  <div class="head"><small>Shop</small><h2></h2></div>
+  <div class="bar"><button id="back">←&nbsp; Back to the store</button><div id="pager"><span></span><button data-d="-1" aria-label="Previous shelf">←</button><button data-d="1" aria-label="Next shelf">→</button></div></div>
+</section>
+
+<article id="card" inert aria-live="polite">
+  <figure><img alt=""></figure>
+  <div class="info"><small></small><h3></h3><p class="cal"></p><p class="price"></p><dl></dl><div class="cta"><a class="btn big" href="tel:+17025671158">Call to check stock</a><a class="btn big ghost old" target="_blank" rel="noopener">See it in their shop</a></div></div>
+  <button class="x" aria-label="Close">×</button>
+</article>
+
+<video class="fxv" id="smoke" muted playsinline preload="none" aria-hidden="true"></video><video class="fxv" id="spark" muted playsinline preload="none" aria-hidden="true"></video>
+<canvas id="fx" aria-hidden="true"></canvas>
+<video id="man" muted loop playsinline preload="none" aria-hidden="true"></video>
 </body>
 </html>
