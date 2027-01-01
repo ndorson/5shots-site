@@ -8,8 +8,8 @@
 <meta name="description" content="Gun shop and indoor shooting range in Las Vegas. Long guns, handguns, ammo, parts, classes and custom work.">
 <meta name="theme-color" content="#0c0b0b">
 <link rel="icon" href="icon.png" type="image/png">
-  <script type="module" crossorigin src="./assets/index-4M99iFRC.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-gifDeaZM.css">
+  <script type="module" crossorigin src="./assets/index-CyDbQiBf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CM2n37TO.css">
 </head>
 <body class="wait">
 <canvas id="view" aria-hidden="true"></canvas>
@@ -17,8 +17,8 @@
 
 <header>
   <a class="logo" href="#" data-stop="0"><img src="logo.svg" alt="DFA" width="954" height="1646"><b>Discount Firearms &amp; Ammo<small>Las Vegas, Nevada</small></b></a>
-  <nav id="nav" aria-label="Main"><a href="#all" data-stop="0" data-shop>Shop</a><a href="#classes" data-stop="1">Classes</a><a href="#custom-work" data-stop="2">Custom work</a><a href="#range" data-stop="3">Range</a><a href="#machine-guns" data-stop="4">Machine guns</a><a class="m" href="#visit" data-stop="5">Visit us</a></nav>
-  <div class="right"><a class="tel" href="tel:+17025671158">(702) 567-1158</a><button id="snd" aria-label="Sound" aria-pressed="true"><i></i><i></i><i></i><i></i></button><a class="btn" href="#visit" data-stop="5">Plan your visit</a><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+  <nav id="nav" aria-label="Main"><a href="#all" data-stop="0" data-shop>Shop</a><a href="#range" data-stop="1" data-tab="range">Range</a><a href="#machine-guns" data-stop="1" data-tab="guns">Machine guns</a><a href="#classes" data-stop="2">Classes</a><a href="#custom-work" data-stop="3">Custom work</a><a class="m" href="#visit" data-stop="4">Visit us</a></nav>
+  <div class="right"><a class="tel" href="tel:+17025671158">(702) 567-1158</a><button id="snd" aria-label="Sound" aria-pressed="true"><i></i><i></i><i></i><i></i></button><a class="btn" href="#visit" data-stop="4">Plan your visit</a><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </header>
 
 <main id="walk">
@@ -27,12 +27,31 @@
     <div class="hero">
       <h1>Welcome<br>inside.</h1>
       <p class="t">Gun shop and shooting range in Las Vegas. Look around the store and pick what you want.</p>
-      <div class="cta"><button class="btn big" id="look">Look around</button><a class="slide" id="fire" href="#range" aria-label="Go to range"><img class="inn" src="img/slide-in.webp" alt="" width="1200" height="473"><img class="mv" src="img/slide.webp" alt="" width="1200" height="473"></a></div>
+      <div class="cta"><button class="btn big" id="look">Look around</button><a class="slide" id="fire" href="#range" data-stop="1" aria-label="Go to range"><img class="inn" src="img/slide-in.webp" alt="" width="1200" height="473"><img class="mv" src="img/slide.webp" alt="" width="1200" height="473"></a></div>
     </div>
     <div id="spots"></div>
   </section>
 
-  <section class="stop" id="s-classes" data-i="1">
+  <section class="stop" id="s-range" data-i="1">
+    <div class="shade"></div>
+    <div class="text">
+      <div class="two" role="tablist" aria-label="Shooting"><button role="tab" data-t="range" aria-selected="true">The range</button><button role="tab" data-t="guns" aria-selected="false">Machine guns</button></div>
+      <div class="pane" data-t="range">
+        <h2>The range</h2>
+        <p class="t">Indoor lanes, right next to the store.</p>
+        <table><tr><td>Range hours</td><td>Call to confirm</td></tr><tr><td>Lanes and fees</td><td>Call for prices</td></tr></table>
+        <a class="btn big" href="tel:+17025671158">Call the range</a>
+      </div>
+      <div class="pane" data-t="guns" hidden>
+        <h2>Machine guns</h2>
+        <p class="t">Shoot full auto at The Vegas Machine Gun Experience, in the same building.</p>
+        <table><tr><td>Packages</td><td>Call for prices</td></tr><tr><td>Booking</td><td>By phone</td></tr></table>
+        <a class="btn big" href="tel:+17025671158">Call to book</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" id="s-classes" data-i="2">
     <div class="board">
       <div class="left">
         <h2>Courses and classes</h2>
@@ -46,39 +65,9 @@
     </div>
   </section>
 
-  <section class="stop" id="s-customs" data-i="2">
-    <div class="shade"></div>
-    <div class="text">
-      <h2>Custom work</h2>
-      <p class="t">Ceramic coating and laser engraving by DFA Customs.</p>
-      <table><tr><td>Cerakote, large part</td><td>$100</td></tr><tr><td>Cerakote, small part</td><td>$20</td></tr><tr><td>Camo pattern, per part</td><td>+ $50</td></tr><tr><td>Laser engraving for NFA items</td><td>$35</td></tr><tr><td>Shotgun ports</td><td>$100</td></tr></table>
-      <p class="note">Estimates from the shop's price list.</p>
-      <a class="btn big" href="tel:+17025671158">Call for a quote</a>
-    </div>
-    <div class="finish"><p>Try a finish</p><div id="sw" role="group" aria-label="Finish"></div></div>
-  </section>
+  <section class="stop" id="s-customs" data-i="3"><div id="bench"></div></section>
 
-  <section class="stop" id="s-range" data-i="3">
-    <div class="shade"></div>
-    <div class="text">
-      <h2>The range</h2>
-      <p class="t">Indoor lanes, right next to the store.</p>
-      <table><tr><td>Range hours</td><td>Call to confirm</td></tr><tr><td>Lanes and fees</td><td>Call for prices</td></tr></table>
-      <div class="cta"><a class="btn big" href="tel:+17025671158">Call the range</a><a class="btn big ghost" href="#machine-guns" data-stop="4">Machine guns</a></div>
-    </div>
-  </section>
-
-  <section class="stop" id="s-guns" data-i="4">
-    <div class="shade"></div>
-    <div class="text">
-      <h2>Machine guns</h2>
-      <p class="t">Shoot full auto at The Vegas Machine Gun Experience, in the same building.</p>
-      <table><tr><td>Packages</td><td>Call for prices</td></tr><tr><td>Booking</td><td>By phone</td></tr></table>
-      <a class="btn big" href="tel:+17025671158">Call to book</a>
-    </div>
-  </section>
-
-  <section class="stop" id="s-visit" data-i="5">
+  <section class="stop" id="s-visit" data-i="4">
     <div class="shade"></div>
     <div class="text">
       <h2>Visit us</h2>
@@ -108,6 +97,7 @@
 
 <video class="fxv" id="smoke" muted playsinline preload="none" aria-hidden="true"></video><video class="fxv" id="spark" muted playsinline preload="none" aria-hidden="true"></video>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
 <video id="man" muted loop playsinline preload="none" aria-hidden="true"></video>
 </body>
 </html>
